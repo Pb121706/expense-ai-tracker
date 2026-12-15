@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { REGISTER_CODE } from "@/lib/auth";
+import { isRegistrationOpen, isValidRegisterCode } from "@/lib/auth";
 import { connectDB } from "@/lib/mongodb";
 import { createSession } from "@/lib/session";
 import { User } from "@/models/User";
@@ -19,7 +19,11 @@ export async function POST(request: Request) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const code = typeof body.code === "string" ? body.code.trim() : "";
 
-  if (code !== REGISTER_CODE) return Response.json({ error: "驗證碼錯誤" }, { status: 400 });
+  if (!isRegistrationOpen()) {
+    console.error("[POST /api/auth/register] 未設定環境變數 REGISTER_CODE，註冊已關閉");
+    return Response.json({ error: "目前暫停註冊，請聯絡管理員" }, { status: 403 });
+  }
+  if (!isValidRegisterCode(code)) return Response.json({ error: "驗證碼錯誤" }, { status: 400 });
   if (!EMAIL_RE.test(email)) return Response.json({ error: "Email 格式不正確" }, { status: 400 });
   if (password.length < 6) return Response.json({ error: "密碼至少 6 個字元" }, { status: 400 });
   if (!name || name.length > 30) return Response.json({ error: "請輸入 1～30 字的名稱" }, { status: 400 });
