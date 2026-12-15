@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f5f4f0;
+  --foreground: #17171b;
+}
+
+/* 明亮主題的設計 token：之後調整配色只要改這裡 */
+@theme {
+  --color-canvas: #f5f4f0; /* 頁面底色（暖白） */
+  --color-surface: #ffffff; /* 卡片 */
+  --color-fill: #eeede8; /* 輸入框、圖示底、進度條軌道 */
+  --color-fill-2: #e4e2dc; /* 按下狀態 */
+  --color-line: #e6e4de; /* 分隔線、邊框 */
+  --color-ink: #17171b; /* 主要文字、主要按鈕 */
+  --color-ink-2: #5c5c63; /* 次要文字 */
+  --color-ink-3: #8b8b92; /* 輔助文字、placeholder */
+  --color-accent: #257de0; /* 品牌藍（圖表、標記） */
+  --color-accent-strong: #1b64be;
+  --color-accent-soft: #e7f0fb;
+  --color-pos: #0e8a4e; /* 收入 */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility shadow-card {
+  box-shadow:
+    0 1px 2px rgb(23 23 27 / 0.04),
+    0 6px 20px -8px rgb(23 23 27 / 0.08);
+}
+
+@utility shadow-float {
+  box-shadow:
+    0 2px 6px rgb(23 23 27 / 0.06),
+    0 18px 40px -12px rgb(23 23 27 / 0.18);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 日期列橫向滑動時隱藏捲軸 */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
